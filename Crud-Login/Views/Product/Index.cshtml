@@ -1,0 +1,109 @@
+﻿@model List<Product>
+
+@{
+    Layout = "_Layout";
+}
+
+<style>
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        font-family: Arial;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    h2 {
+        color: #1e3a8a;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+    }
+
+    .btn-create {
+        background: #22c55e;
+    }
+
+    .btn-edit {
+        background: #3b82f6;
+    }
+
+    .btn-delete {
+        background: #ef4444;
+    }
+
+    table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    th {
+        background: #1e40af;
+        color: white;
+        padding: 12px;
+        text-align: left;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background: #f3f4f6;
+    }
+
+    .actions a {
+        margin-right: 10px;
+    }
+
+    body {
+        background: linear-gradient(180deg, #dbeafe, #f0fdf4);
+    }
+</style>
+
+<div class="container">
+
+    <div class="header">
+        <h2>📦 Productos</h2>
+        <a href="/Product/Create" class="btn btn-create">+ Nuevo</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>$ @item.Price</td>
+                <td class="actions">
+                    <a href="/Product/Edit/@item.Id" class="btn btn-edit">Editar</a>
+                    <a href="/Product/Delete/@item.Id" class="btn btn-delete"
+                       onclick="return confirm('¿Seguro que quieres eliminar este producto?');">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </table>
+
+</div>

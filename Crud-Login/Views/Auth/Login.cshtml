@@ -1,0 +1,95 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Login</title>
+    <link rel="stylesheet" href="~/css/styles.css" />
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .left {
+            flex: 1;
+            background: linear-gradient(180deg, #ff00aa, #1e40af);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .right {
+            flex: 1;
+            background: linear-gradient(180deg, #22c55e, #d9f99d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-box {
+            width: 300px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="left">
+            Login RM
+        </div>
+
+        <div class="right">
+            <div class="form-box">
+                <h2>Iniciar sesión</h2>
+                <p>Ingresa tus credenciales</p>
+
+                <form method="post" action="/Auth/Login">
+                    <input type="text" name="username" placeholder="Email" required />
+                    <input type="password" name="password" placeholder="Contraseña" required />
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <p class="error">@ViewBag.Error</p>
+                    }
+
+                    <button type="submit">Iniciar sesión</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
